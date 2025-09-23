@@ -86,7 +86,18 @@ public class Practice {
      * @throws IllegalArgumentException if head is null
      */
     public static int biggestNumber(ListNode<Integer> head) {
-        return 0;
+        if(head == null || head.data == null){
+            throw new IllegalArgumentException();
+        }
+        int largest = head.data;
+        int prevLarge = Integer.MIN_VALUE;
+        if(head.next != null){
+            prevLarge = biggestNumber(head.next);
+        }
+        if(largest < prevLarge){
+            largest = prevLarge;
+        }
+        return largest;
     }
 
     /**
