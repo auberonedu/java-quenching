@@ -12,11 +12,11 @@ public class Practice {
      */
     public static int oddSum(int[] nums) {
         int sum = 0;
-        if(nums.length == 0){
+        if(nums == null){
             return 0;
         }
         for(int i = 0; i < nums.length; i++) {
-            if(nums[i] % 2 == 1) {
+            if(nums[i] % 2 != 0) {
                 sum += nums[i];
             }
         }
@@ -38,7 +38,7 @@ public class Practice {
         if(words.isEmpty()){
             throw new IllegalArgumentException();
         }
-        String shortWord = "";
+        String shortWord = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         for (String string : words) {
             if(string == null){
                 throw new NullPointerException();
@@ -48,9 +48,13 @@ public class Practice {
             }
             else if(string.length() == shortWord.length()) {
                 for (int i = 0; i < string.length(); i++) {
-                    if((int)string.charAt(i) < (int)shortWord.charAt(i)){
-                        shortWord = string;
+                    if(string.charAt(i) != shortWord.charAt(i)){
+                        if((int) string.charAt(i) < (int) shortWord.charAt(i)){
+                            shortWord = string;
+                        }
+                        break;
                     }
+                    continue;
                 }
             }
         }
@@ -67,6 +71,10 @@ public class Practice {
      * @throws NullPointerException if ages is null
      */
     public static Set<String> adults(Map<String, Integer> ages) {
+        if(ages.isEmpty()) {
+            throw new NullPointerException();
+        }
+        
         return null;
     }
 
