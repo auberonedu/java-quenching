@@ -35,7 +35,26 @@ public class Practice {
      * @throws NullPointerException if words is null
      */
     public static String shortestWord(Set<String> words) {
-        return null;
+        if(words.isEmpty()){
+            throw new IllegalArgumentException();
+        }
+        String shortWord = "";
+        for (String string : words) {
+            if(string == null){
+                throw new NullPointerException();
+            }
+            if(string.length() < shortWord.length()){
+                shortWord = string;
+            }
+            else if(string.length() == shortWord.length()) {
+                for (int i = 0; i < string.length(); i++) {
+                    if((int)string.charAt(i) < (int)shortWord.charAt(i)){
+                        shortWord = string;
+                    }
+                }
+            }
+        }
+        return shortWord;
     }
 
     /**
