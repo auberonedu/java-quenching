@@ -1,4 +1,5 @@
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.IllegalFormatCodePointException;
 import java.util.Map;
 import java.util.Set;
@@ -77,7 +78,21 @@ public class Practice {
      * @throws NullPointerException if ages is null
      */
     public static Set<String> adults(Map<String, Integer> ages) {
-        return null;
+        int age=0;
+        if(ages ==null){
+            throw new NullPointerException();
+        }
+        Set<String> adultNames= new HashSet<>();
+        for(String name:ages.keySet()){
+            age=ages.get(name);
+            if(age>=18){
+                adultNames.add(name);
+            }
+
+        }
+        
+
+        return adultNames;
     }
 
     /**
