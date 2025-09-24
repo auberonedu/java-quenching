@@ -1,3 +1,4 @@
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -114,7 +115,19 @@ public class Practice {
      * @return a frequency map of values in the list
      */
     public static <T> Map<T, Integer> frequencies(ListNode<T> head) {
-        return null;
+        Map<T, Integer> frequency = new HashMap<>();
+        frequenciesHelper(head, frequency);
+        return frequency;
+    }
+    public static <T> void frequenciesHelper(ListNode<T> head, Map<T, Integer> frequency) {
+        if(head == null) return;
+        if(!frequency.containsKey(head.data)) {
+            frequency.put(head.data, 1);
+        }
+        else{
+            frequency.put(head.data, frequency.get(head.data) + 1);
+        }
+        frequenciesHelper(head.next, frequency);
     }
 
 
