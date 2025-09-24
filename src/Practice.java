@@ -1,3 +1,5 @@
+import java.util.Collections;
+import java.util.IllegalFormatCodePointException;
 import java.util.Map;
 import java.util.Set;
 
@@ -40,7 +42,29 @@ public class Practice {
      * @throws NullPointerException if words is null
      */
     public static String shortestWord(Set<String> words) {
-        return null;
+        String shortest =null;
+        int minLength = Integer.MAX_VALUE;
+        if (words ==null){
+            throw new NullPointerException(); 
+       }
+        if(words.isEmpty()){
+            throw new IllegalArgumentException();
+       }
+        for(String word:words){
+            if(word.length()<minLength){
+                minLength=word.length();
+                shortest=word;
+            }else if(word.length()== minLength){
+                //"apple".compareTo("banana") returns negative, because "apple" comes before "banana"
+                //"cat".compareTo("bat")   returns positive, because "cat" comes after "bat"
+                //"dog".compareTo("dog") returns 0, they are equal
+                if(word.compareTo(shortest)<0){   
+                    shortest=word;
+                }
+            }
+       }    
+        
+        return shortest;
     }
 
     /**
