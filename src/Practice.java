@@ -1,4 +1,6 @@
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -196,7 +198,22 @@ public class Practice {
      * @return the sum of all the vertices
      */
     public static int graphSum(Vertex<Integer> start) {
-        return 0;
+        Set<Vertex<Integer>> used = new HashSet<>();
+        if(start == null) return 0;
+        int sum = start.data;
+        used.add(start);
+        sum = graphSumHelper(start.neighbors, sum, used);
+        return sum;
+    }
+    public static int graphSumHelper(List<Vertex<Integer>> nums, int sum, Set<Vertex<Integer>> used) {
+        for (Vertex<Integer> num : nums) {
+            if(!used.contains(num)){
+                sum += num.data;
+                used.add(num);
+                sum += graphSumHelper(num.neighbors, 0, used);
+            }
+        }
+        return sum;
     }
 
     /**
