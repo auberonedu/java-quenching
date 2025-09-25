@@ -41,6 +41,7 @@ public class Practice {
         if(words.isEmpty()){
             throw new IllegalArgumentException();
         }
+        // unsure how to do this without a long word at the start
         String shortWord = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         for (String string : words) {
             if(string == null){
@@ -202,6 +203,7 @@ public class Practice {
         if(start == null) return 0;
         int sum = start.data;
         used.add(start);
+        // maybe error if .neighbors is empty
         sum = graphSumHelper(start.neighbors, sum, used);
         return sum;
     }
@@ -210,6 +212,8 @@ public class Practice {
             if(!used.contains(num)){
                 sum += num.data;
                 used.add(num);
+                // resets sum
+                // could condense but -_-
                 sum += graphSumHelper(num.neighbors, 0, used);
             }
         }
