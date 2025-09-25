@@ -225,6 +225,25 @@ public class Practice {
      * @return the count of vertices with outdegree 0
      */
     public static int sinkCount(Vertex<Integer> start) {
-        return 0;
+        if(start == null) return 0;
+        Set<Vertex<Integer>> used = new HashSet<>();
+        used.add(start);
+        int total = sinkCountHelper(start.neighbors, used);
+        return total;
+    }
+    public static int sinkCountHelper(List<Vertex<Integer>> nums, Set<Vertex<Integer>> used) {
+        int total = 0;
+        // Have to use is empty
+        // doesn't recognize == null (IDK why)
+        if(nums.isEmpty()){
+            total = 1;
+        }
+        for (Vertex<Integer> vertex : nums) {
+            if(!used.contains(vertex)){
+                used.add(vertex);
+                total += sinkCountHelper(vertex.neighbors, used);
+            }
+        }
+        return total;
     }
 }
